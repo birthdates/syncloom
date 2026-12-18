@@ -1,0 +1,60 @@
+
+> syncloom@1.0.0 verify
+> node ./dist-cli/cli/index.js verify
+
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║   SyncLoom v1.0.0 — CRDT Convergence & Chaos Verifier    ║
+  ╚══════════════════════════════════════════════════════════╝
+
+Verifying 6 built-in fault scenarios...
+
+  SCENARIO                         CRDT        PRE-HEAL     POST-HEAL    HASH
+  ──────────────────────────────────────────────────────────────────────────────
+  Concurrent Text Interleaving     RGA         divergent(3) PASS         #0f043fc0
+  OR-Set Add-Wins Race             OR-Set      divergent(3) PASS         #fe929fc8
+  LWW-Map HLC Tie-Break            LWW-Map     divergent(3) PASS         #d29e7c11
+  Offline Split-Brain Counter      PN-Counter  divergent(3) PASS         #c3411c69
+  Out-of-Order Causal Delivery     RGA         divergent(2) PASS         #4454e5ed
+  Packet Loss & Anti-Entropy       OR-Set      divergent(3) PASS         #68cc33b1
+
+  ✓ All 6 scenarios converged to identical canonical hashes.
+
+
+
+> syncloom@1.0.0 fuzz
+> node ./dist-cli/cli/index.js fuzz --rounds 25 --ops 120
+
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║   SyncLoom v1.0.0 — CRDT Convergence & Chaos Verifier    ║
+  ╚══════════════════════════════════════════════════════════╝
+
+Running chaos fuzzer (rounds=25, ops=120, replicas=4, seed=2026, drop=15%, dup=20%, jitter=4)
+
+  CRDT         ROUNDS     TOTAL OPS    AVG TOMB   TIME       STATUS
+  ────────────────────────────────────────────────────────────────────
+  rga          25/25      3000         32.0       120.3ms    ✓ SEC VERIFIED
+  lww-map      25/25      3000         2.0        70.7ms     ✓ SEC VERIFIED
+  or-set       25/25      3000         48.4       75.6ms     ✓ SEC VERIFIED
+  pn-counter   25/25      3000         0.0        74.6ms     ✓ SEC VERIFIED
+
+
+
+> syncloom@1.0.0 bench
+> node ./dist-cli/cli/index.js bench
+
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║   SyncLoom v1.0.0 — CRDT Convergence & Chaos Verifier    ║
+  ╚══════════════════════════════════════════════════════════╝
+
+Benchmarking CRDT mutation + gossip sync throughput (1,000 ops / CRDT)...
+
+  CRDT         OPS      TIME       THROUGHPUT       TOMBSTONES   BYTES/REPLICA
+  ────────────────────────────────────────────────────────────────────────────
+  rga          1000     115.4ms    8,665 ops/s      200          122,005 B
+  lww-map      1000     21.1ms     47,298 ops/s     10           3,273 B
+  or-set       1000     21.2ms     47,181 ops/s     0            5,377 B
+  pn-counter   1000     22.6ms     44,315 ops/s     0            97 B
+

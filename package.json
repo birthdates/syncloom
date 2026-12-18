@@ -1,0 +1,52 @@
+{
+  "name": "syncloom",
+  "version": "1.0.0",
+  "description": "Interactive CRDT & Local-First Sync Studio — visualize, fault-inject, fuzz, and formally verify Conflict-Free Replicated Data Types in real time.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "syncloom": "./dist-cli/cli/index.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:cli",
+    "build:web": "vite build",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "cli": "node ./dist-cli/cli/index.js",
+    "verify": "node ./dist-cli/cli/index.js verify",
+    "fuzz": "node ./dist-cli/cli/index.js fuzz --rounds 25 --ops 120",
+    "bench": "node ./dist-cli/cli/index.js bench"
+  },
+  "keywords": [
+    "crdt",
+    "local-first",
+    "distributed-systems",
+    "vector-clock",
+    "hlc",
+    "rga",
+    "or-set",
+    "simulator",
+    "developer-tools"
+  ],
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
